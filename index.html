@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="NyayaSetu — transparent, on-time access to public services.">
+  <title>NyayaSetu | Clear Rules. Zero Bribes.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <style>html{font-family:Arial,sans-serif}body{margin:0}.role-screen,.login-screen{position:fixed!important}.role-screen[hidden],.login-screen[hidden]{display:none!important}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="NyayaSetu home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span><strong>NyayaSetu</strong><small>Citizen Justice Bridge</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a class="user-nav" href="#finder">Fee Finder</a>
+        <a class="user-nav" href="#sla">Track SLA</a>
+        <a class="user-nav" href="#report">Report Issue</a>
+        <a class="user-nav" href="#offices">Offices</a>
+        <a class="user-nav" href="#rights">Know Rights</a>
+        <a class="admin-nav" href="#admin-dashboard">Admin Centre</a>
+      </div>
+      <div class="nav-actions">
+        <div class="language-buttons" aria-label="Language"><button type="button" data-lang="en" class="lang-button active">English</button><button type="button" data-lang="kn" class="lang-button">ಕನ್ನಡ</button><button type="button" data-lang="hi" class="lang-button">हिंदी</button></div>
+        <label class="sr-only" for="language-select">Select language</label>
+        <select id="language-select" class="language-select" aria-label="Select language" hidden>
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिंदी</option>
+        </select>
+        <button class="contrast-toggle" id="contrast-toggle" type="button" aria-pressed="false" aria-label="Toggle high contrast" title="High contrast">◐</button>
+        <button class="text-toggle" id="text-toggle" type="button" aria-pressed="false" aria-label="Toggle large text" title="Large text">A+</button>
+        <button class="voice-button nav-voice" id="voice-button" type="button" aria-label="Activate voice guide" title="Voice Guide">◉</button>
+        <button class="account-button" id="account-button" type="button" title="Switch account">Guest</button>
+      </div>
+    </nav>
+  </header>
+
+  <aside class="side-taskbar" id="side-taskbar" aria-label="Workspace modules">
+    <button class="taskbar-toggle" id="taskbar-toggle" type="button" aria-expanded="true" aria-controls="taskbar-links">‹</button>
+    <div class="taskbar-brand"><span>N</span><strong>NyayaSetu</strong></div>
+    <nav class="taskbar-links" id="taskbar-links">
+      <a href="#top" data-section="top"><i class="blue">⌂</i><span>Dashboard Overview</span></a>
+      <a href="#finder" data-section="finder"><i class="gold">₹</i><span>Fee & Documents</span></a>
+      <a href="#sla" data-section="sla"><i class="green">⌛</i><span>SLA & Compensation</span></a>
+      <a href="#report" data-section="report"><i class="crimson">!</i><span>Complaint Reporter</span></a>
+      <a href="#tracker" data-section="tracker"><i class="indigo">◉</i><span>Live Complaint Tracker</span></a>
+      <a href="#offices" data-section="offices"><i class="amber">▦</i><span>Office Scorecard</span></a>
+      <a href="#rights" data-section="rights"><i class="blue">§</i><span>Rights & Legal Aid</span></a>
+      <a href="#sdg-matrix" data-section="sdg-matrix"><i class="gold">16</i><span>SDG 16 Matrix</span></a>
+      <a class="admin-taskbar" href="#admin-dashboard" data-section="admin-dashboard"><i class="crimson">◆</i><span>Anti-Busting Console</span></a>
+    </nav>
+  </aside>
+
+  <main id="main-content">
+    <div class="role-screen" id="role-screen" role="dialog" aria-modal="true" aria-label="Choose access type">
+      <div class="role-card civic-gate">
+        <div class="gate-top"><div class="karnataka-emblem"><span class="flag-yellow"></span><span class="flag-red"></span><div class="emblem-mark">ಕ<br>▲</div></div><span class="sdg-pill">UN SDG 16</span></div>
+        <p class="role-kicker">KARNATAKA CIVIC GATEWAY</p>
+        <h1>Welcome to <span>NyayaSetu</span></h1>
+        <p class="gate-lead">Clear Rules. Zero Bribes. On-Time Public Services.</p>
+        <h2>How will you enter?</h2>
+        <div class="role-options">
+          <button type="button" class="role-option user-role" data-role="user"><span class="role-icon">👤</span><strong>Normal Citizen</strong><small>Check fees, track SLA, know rights & submit complaints</small><b>CONTINUE AS CITIZEN →</b></button>
+          <button type="button" class="role-option admin-role" data-role="admin"><span class="role-icon">🛡️</span><strong>Admin / Nodal Officer</strong><small>Verify complaints, dispatch squads & resolve cases</small><b>OPEN COMMAND CENTRE →</b></button>
+        </div>
+        <div class="gate-security">🔒 Credential demo • Local browser verification • No password is sent</div>
+      </div>
+    </div>
+
+    <div class="login-screen" id="login-screen" role="dialog" aria-modal="true" aria-label="Google credential verification" hidden>
+      <div class="login-card google-card">
+        <button type="button" class="login-back" id="login-back">← Change role</button>
+        <div class="google-logo" aria-label="Google"><span>G</span></div>
+        <div class="login-brand"><span class="brand-mark">N</span><div><strong id="login-title">Citizen Sign In</strong><small id="login-subtitle">Verify your NyayaSetu identity</small></div></div>
+        <form id="login-form">
+          <label for="login-id">Google email address</label>
+          <input id="login-id" type="email" autocomplete="email" placeholder="name@gmail.com" required>
+          <label for="login-password">Password or passkey token</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter demo passkey" required minlength="6">
+          <div class="demo-accounts"><span>Demo quick-fill</span><button type="button" id="demo-citizen">Quick Demo Login — Citizen</button><button type="button" id="demo-admin">Quick Demo Login — Admin</button></div>
+          <div class="verification-state" id="verification-state" aria-live="polite"></div>
+          <button class="google-submit" id="verify-google" type="submit"><span>G</span> Verify Google Credentials & Enter Portal</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> Citizen-first public service</span>
+          <h1>Clear rules.<br><span>Zero bribes.</span></h1>
+          <p class="hero-lead">Know the exact fee, required documents and legal timeline—before you step into an office.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#finder">Find service details <span>→</span></a>
+            <a class="btn btn-ghost" href="#report">Report an issue</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="NyayaSetu quick facts">
+          <div class="hero-panel-top"><span>Transparency index</span><strong>SDG 16</strong></div>
+          <div class="stat-ring" aria-label="100 percent fee transparency">
+            <div><strong>100%</strong><span>Fee<br>transparency</span></div>
+          </div>
+          <div class="hero-mini-stats">
+            <div><strong>0</strong><span>Middlemen needed</span></div>
+            <div><strong>5</strong><span>SDG 16 targets</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section module-section" id="finder">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Module 01</span><h2 data-i18n="finder">Official Fee & Document Finder</h2><button class="listen-button" type="button" data-speak="Official Fee and Document Finder">🔊 Listen</button></div>
+          <p>Verified information for common public services.</p>
+        </div>
+        <div class="finder-layout">
+          <aside class="finder-controls card">
+            <label for="service-search">Search service</label>
+            <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="service-search" type="search" placeholder="Search certificates, licenses…" autocomplete="off"></div>
+            <label for="service-select">Or select a service</label>
+            <select id="service-select"></select>
+            <div class="official-note"><span>✓</span><div><strong>Official information</strong><small>Based on published Citizen Charters</small></div></div>
+          </aside>
+          <div class="service-details card" id="service-details" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="sla">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Module 02</span><h2>SLA Delay & Escalation</h2></div>
+          <p>Check whether your application is within its legal timeline.</p>
+        </div>
+        <div class="sla-layout">
+          <form class="sla-form card" id="sla-form">
+            <label for="sla-office">Bengaluru Office / Ward</label>
+            <select id="sla-office" required>
+              <option>Koramangala BBMP</option><option>Indiranagar RTO</option><option>Jayanagar Nadakacheri</option><option>Whitefield Sub-Registrar</option><option>Yelahanka Tahsildar</option>
+            </select>
+            <label for="sla-service">Service</label>
+            <select id="sla-service" required></select>
+            <label for="submission-date">Application submission date</label>
+            <input id="submission-date" type="date" required>
+            <label for="reference-number">Application reference number</label>
+            <input id="reference-number" type="text" placeholder="e.g. BBMP/BC/2026/18421" required>
+            <button class="btn btn-primary btn-full" type="submit">Check application status</button>
+          </form>
+          <div class="sla-output card" id="sla-output">
+            <div class="compensation-estimator" id="compensation-estimator"><span>Estimated Sakala Delay Compensation</span><strong id="compensation-value">₹0</strong><small>₹20 per overdue working day, capped at ₹500</small></div>
+            <div class="sla-output-body">
+              <div class="empty-state"><div class="empty-icon">⌛</div><h3>Waiting for application details</h3><p>Enter the details to calculate your SLA status.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="report">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Module 03</span><h2>Anonymous Citizen Reports</h2></div>
+          <p>Help improve public service accountability.</p>
+        </div>
+        <div class="report-layout">
+          <form class="report-form card" id="report-form">
+            <div class="form-row">
+              <div><label for="office-name">Bengaluru area / office</label><select id="office-name" required>
+                <option>Koramangala</option><option>Indiranagar</option><option>Jayanagar</option><option>Whitefield</option><option>Malleshwaram</option><option>Electronic City</option><option>Hebbal</option><option>Vijayanagar</option>
+              </select></div>
+              <div><label for="report-service">Service type</label><select id="report-service" required></select></div>
+            </div>
+            <label for="issue-type">Issue type</label>
+            <select id="issue-type" required>
+              <option value="Asked for Bribe / Extra Money">Asked for Bribe / Extra Money</option>
+              <option value="Forced Middleman">Forced Middleman</option>
+              <option value="Unexplained Delay">Unexplained Delay</option>
+              <option value="Refused Receipt">Refused Receipt</option>
+            </select>
+            <label for="report-description">Description <span>(optional)</span></label>
+            <textarea id="report-description" maxlength="240" placeholder="Share relevant details. Do not include personal identifiers."></textarea>
+            <div class="anonymous-row"><div><strong data-i18n="anonymousMode">Verified Anonymous Mode</strong><small data-i18n="anonymousHint">Your identity will not be displayed</small></div><label class="toggle"><input id="anonymous-toggle" type="checkbox" checked><span></span></label></div>
+            <div class="evidence-grid">
+              <div class="evidence-box">
+                <label for="photo-evidence">Photo evidence</label>
+                <input id="photo-evidence" type="file" accept="image/*">
+                <img id="photo-preview" class="evidence-preview" alt="Photo evidence preview" hidden>
+              </div>
+              <div class="evidence-box">
+                <label for="audio-evidence">Audio evidence</label>
+                <input id="audio-evidence" type="file" accept="audio/*">
+                <audio id="audio-preview" class="audio-preview" controls hidden></audio>
+                <button class="record-button" id="record-button" type="button">● Record voice note</button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit" data-i18n="submitReport">Submit anonymous report</button>
+          </form>
+          <aside class="report-feed card" id="tracker">
+            <div class="feed-heading"><h3>Track a reported issue</h3><span><i></i> Live</span></div>
+            <div class="whistleblower-shield"><span>WHISTLEBLOWER SHIELD</span><strong id="latest-shield">Submit a report to receive SHIELD token</strong></div>
+            <div class="report-tracker">
+              <label for="report-reference">Report reference number</label>
+              <div class="tracker-row"><input id="report-reference" type="text" placeholder="e.g. NS-260412-4831"><button id="track-report" type="button">Track</button></div>
+              <div id="tracking-result" aria-live="polite"></div>
+            </div>
+            <h3 class="recent-heading">Recent citizen reports</h3>
+            <div id="report-feed" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="offices">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Module 04</span><h2>Office Transparency Scorecard</h2></div>
+          <div class="filter-wrap">
+            <label for="zone-filter">Filter by zone</label>
+            <select id="zone-filter"><option value="all">All Bengaluru zones</option><option value="South Zone">South</option><option value="East Zone">East</option><option value="North Zone">North</option><option value="West Zone">West</option><option value="Central Zone">Central</option></select>
+            <label for="rating-filter">Rating</label>
+            <select id="rating-filter"><option value="all">All ratings</option><option value="excellent">Excellent</option><option value="good">Good</option><option value="needs-improvement">Needs improvement</option></select>
+          </div>
+        </div>
+        <div class="score-table card" id="office-scorecard"></div>
+      </div>
+    </section>
+
+    <section class="section" id="rights">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Module 05</span><h2>Know Your Rights & Legal Aid</h2></div>
+          <p>Simple guidance for fair and accountable public services.</p>
+        </div>
+        <div class="rights-grid">
+          <article class="right-card"><div class="right-icon">₹</div><h3>Official fee receipt</h3><p>Every payment must have a valid government receipt showing the service, amount and date.</p><span>Demand a receipt • Never pay cash informally</span></article>
+          <article class="right-card"><div class="right-icon">⌛</div><h3>Citizen Charter SLA</h3><p>Each service has a published time limit. Track delay and escalate to the designated officer.</p><span>Ask for service timeline • Escalate in writing</span></article>
+          <article class="right-card"><div class="right-icon">i</div><h3>Right to Information</h3><p>Request public records and reasons for delay under the RTI Act, 2005.</p><span>File RTI • First appeal within 30 days</span></article>
+          <article class="right-card"><div class="right-icon">⚖</div><h3>Free legal aid & help</h3><p>Seek free aid through NALSA and report corruption to official vigilance channels.</p><span>Dial 15100 • Vigilance 1031 (Delhi)</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint admin-only" id="admin-dashboard">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Anti-Busting Command Centre</span><h2>Report Intelligence & Team Assignment</h2></div>
+          <p>Review severity, analyze evidence and assign a specialist response team.</p>
+        </div>
+        <div class="admin-stats"><article><span>Open reports</span><strong id="admin-open-count">12</strong></article><article><span>High risk</span><strong id="admin-risk-count">4</strong></article><article><span>Teams active</span><strong>3</strong></article><article><span>Resolved today</span><strong>7</strong></article></div>
+        <div class="admin-layout">
+          <div class="admin-report-list card" id="admin-report-list"><h3>Citizen reports requiring action</h3></div>
+          <aside class="team-command card"><h3>Assign Anti-Busting Team</h3><label for="team-report">Report</label><select id="team-report"></select><label for="team-select">Response team</label><select id="team-select"><option>Squad Alpha — Vigilance & Anti-Bribery Busting Team</option><option>Squad Beta — SLA & File-Pendency Busting Team</option><option>Squad Gamma — Field Audit & Stock-Verification Busting Team</option></select><label for="team-priority">Priority</label><select id="team-priority"><option>Immediate</option><option>High</option><option>Standard</option></select><button id="assign-team" class="login-submit" type="button">Assign and issue case ID</button><div id="assignment-result"></div></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-strip" aria-label="Busting impact live metrics">
+      <div class="container impact-grid"><article><span>Total reports</span><strong id="kpi-total">0</strong></article><article><span>Pending verification</span><strong id="kpi-pending">0</strong></article><article><span>Squads dispatched</span><strong id="kpi-active">0</strong></article><article><span>Cases resolved</span><strong id="kpi-resolved">0</strong></article><button id="reset-demo" type="button">↻ Reset Demo Data</button></div>
+    </section>
+
+    <div class="evidence-modal" id="evidence-modal" hidden role="dialog" aria-modal="true" aria-label="Evidence inspector">
+      <div class="evidence-drawer">
+        <div class="drawer-head"><div><span class="section-kicker">Evidence Inspector</span><h2 id="drawer-title">Complaint evidence</h2></div><button type="button" id="close-evidence" aria-label="Close">×</button></div>
+        <div class="drawer-grid"><div class="evidence-view"><div id="drawer-photo" class="drawer-photo">No photo uploaded</div><div id="drawer-audio" class="drawer-audio"></div></div><aside class="drawer-actions"><div id="drawer-details"></div><label>Verification action<select id="verification-action"><option value="Verified">Verified — authentic evidence / SLA breach</option><option value="Needs Field Check">Needs Field Check</option><option value="Flagged / Duplicate">Flagged / Duplicate</option></select></label><label>Busting team<select id="drawer-team"><option value="Squad Alpha — Vigilance & Anti-Bribery">Squad Alpha — Vigilance & Anti-Bribery</option><option value="Squad Beta — SLA & File-Pendency">Squad Beta — SLA & File-Pendency</option><option value="Squad Gamma — Field Audit & Stock-Verification">Squad Gamma — Field Audit & Stock-Verification</option></select></label><label>Action note<textarea id="drawer-note" placeholder="Field instruction or resolution remarks"></textarea></label><button type="button" id="dispatch-team" class="dispatch-button">Dispatch selected team</button><button type="button" id="solve-directly" class="solve-button">Mark Solved Directly & Issue Receipt</button></aside></div>
+      </div>
+    </div>
+
+    <div class="resolution-modal" id="resolution-modal" hidden role="dialog" aria-modal="true"><div class="resolution-card"><button type="button" id="close-resolution">×</button><div id="resolution-content"></div></div></div>
+
+    <section class="section" id="sdg-matrix">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-kicker">Live Civic Impact</span><h2>SDG 16 Target Mapping Matrix</h2></div><p>Feature-to-outcome accountability for Bengaluru citizens.</p></div>
+        <div class="sdg-matrix">
+          <article><b>16.3</b><h3>Equal Justice & Access</h3><p>Rights hub, RTI guidance and legal aid routing.</p><strong id="sdg-163">0 legal resources</strong></article>
+          <article><b>16.5</b><h3>Anti-Corruption</h3><p>Anonymous evidence reports and anti-bribery squads.</p><strong id="sdg-165">0 reports</strong></article>
+          <article><b>16.6</b><h3>Effective Institutions</h3><p>Sakala SLA tracking, compensation and escalation.</p><strong id="sdg-166">0 checks</strong></article>
+          <article><b>16.9</b><h3>Legal Identity & Services</h3><p>Official documents and transparent fees.</p><strong id="sdg-169">5 services</strong></article>
+          <article><b>16.10</b><h3>Public Information</h3><p>Office scorecards and live complaint accountability.</p><strong id="sdg-1610">0 resolved</strong></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><div class="brand footer-brand"><span class="brand-mark">N</span><span><strong>NyayaSetu</strong><small>Clear rules. Dignity for every citizen.</small></span></div><p>SDG 16 aligned civic awareness tool. <strong>Not a government website.</strong></p></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>

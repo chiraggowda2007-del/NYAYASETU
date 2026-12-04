@@ -1,0 +1,9 @@
+{
+  "name": "nyayasetu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NyayaSetu — Bengaluru civic transparency frontend",
+  "scripts": {
+    "start": "npx --yes live-server --port=5500 --open=index.html"
+  }
+}
